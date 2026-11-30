@@ -1,15 +1,15 @@
 {
-  "version": "0.2.57",
+  "version": "0.2.58",
   "notes": [
-    "Biblioteca nueva: arriba «Jugando ahora» con «Retomar mi partida»; debajo tus juegos en En curso, En pausa y Terminados. «Añadir juego» reúne el formulario, PlayStation y Steam/Epic en un solo panel.",
-    "Cada juego tiene su modo: 🏆 Platino (Hoy, Trofeos y Guía), 🎮 Partida (Hoy y Notas) o 🎬 Serie (Hoy, Episodios y momentos, y Notas). Se cambia en «Editar juego», junto con la portada, la prioridad, sincronizar PSN y borrar.",
-    "La detección de juegos y los ejecutables de PC pasan a Ajustes → Conexiones → Juegos detectados.",
-    "El overlay de objetivos pasa a En directo → Ajustes del directo → Objetivos de juego.",
-    "La colección de platinos está en Terminados → «Mi colección de platinos». No se borra ningún dato."
+    "Nuevo botón «Sincronizar con PSN»: trae todos tus juegos de PlayStation de una vez, con portada, trofeos y porcentaje. Los platinos de PSN se marcan solos. Solo lee tu cuenta.",
+    "Arriba, tus números: platinados, en curso y juegos en la biblioteca.",
+    "La biblioteca se ordena en En curso (con «faltan N trofeos», del más cercano al platino al más lejano), Platinados (con su fecha) y Por empezar o en pausa. Buscador, plataforma y orden.",
+    "Portadas automáticas para juegos de PC desde la tienda de Steam; si no hay coincidencia exacta se queda la imagen genérica.",
+    "La ficha de un juego con trofeos va directa a Hoy, Trofeos y Guía; los juegos sin trofeos tienen Hoy y Notas. Se quitan los modos Partida y Serie."
   ],
-  "date": "2026-11-24",
+  "date": "2026-11-30",
   "installer": "TrophyHunter-setup.exe",
-  "source_commit": "02040811d5dac8ca10f9da774b50c47cd0a2b1da",
-  "sha256": "d3ec98c5e16098b620cf811e342d4729ec1de366acbcbd5ea8289befc31c1a58",
-  "size": 43570928
+  "source_commit": "0978b7bb77a2e12d8f8e7924498d4985d4bbabcc",
+  "sha256": "1788b6711ded815a2842dfc216df2ef3e406d17bf7201da0bd5bcf0c5690a747",
+  "size": 43576449
 }
