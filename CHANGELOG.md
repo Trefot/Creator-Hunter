@@ -2,6 +2,14 @@
 
 ## [Sin publicar]
 
+## [0.2.58] · 2026-11-30 · Juegos: tu cazador de platinos
+
+- Nuevo botón «Sincronizar con PSN»: trae todos tus juegos de PlayStation de una vez, con portada, trofeos y porcentaje. Los platinos de PSN se marcan solos. Solo lee tu cuenta.
+- Arriba, tus números: platinados, en curso y juegos en la biblioteca.
+- La biblioteca se ordena en En curso (con «faltan N trofeos», del más cercano al platino al más lejano), Platinados (con su fecha) y Por empezar o en pausa. Buscador, plataforma y orden.
+- Portadas automáticas para juegos de PC desde la tienda de Steam; si no hay coincidencia exacta se queda la imagen genérica.
+- La ficha de un juego con trofeos va directa a Hoy, Trofeos y Guía; los juegos sin trofeos tienen Hoy y Notas. Se quitan los modos Partida y Serie.
+
 ## [0.2.57] · 2026-11-24 · Juegos más simple
 
 - Biblioteca nueva: arriba «Jugando ahora» con «Retomar mi partida»; debajo tus juegos en En curso, En pausa y Terminados. «Añadir juego» reúne el formulario, PlayStation y Steam/Epic en un solo panel.

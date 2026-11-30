@@ -375,6 +375,44 @@ pub async fn psn_download_image(url: String) -> Result<String, String> {
     Ok(format!("data:{mime};base64,{}", STANDARD.encode(bytes)))
 }
 
+/// Normaliza un título para comparar (sin símbolos ni mayúsculas).
+fn cover_key(s: &str) -> String {
+    s.to_lowercase().chars().filter(|c| c.is_alphanumeric()).collect()
+}
+
+/// Portada automática para juegos de PC: busca el título en la tienda pública de Steam (sin sesión)
+/// y descarga su imagen de cabecera. Devuelve None si no hay un resultado con el mismo nombre.
+#[tauri::command]
+pub async fn steam_cover(title: String) -> Result<Option<String>, String> {
+    let wanted = cover_key(&title);
+    if wanted.len() < 2 || title.len() > 150 {
+        return Ok(None);
+    }
+    let client = reqwest::Client::builder().timeout(std::time::Duration::from_secs(15)).build().map_err(|e| e.to_string())?;
+    let found: Value = client
+        .get("https://store.steampowered.com/api/storesearch/")
+        .query(&[("term", title.as_str()), ("l", "spanish"), ("cc", "US")])
+        .send().await.map_err(|e| e.to_string())?
+        .error_for_status().map_err(|e| e.to_string())?
+        .json().await.map_err(|e| e.to_string())?;
+    let items = found["items"].as_array().cloned().unwrap_or_default();
+    // Solo un resultado con el mismo nombre: mejor sin portada que con la de otro juego.
+    let Some(id) = items.iter().find(|i| cover_key(i["name"].as_str().unwrap_or_default()) == wanted).and_then(|i| i["id"].as_u64()) else {
+        return Ok(None);
+    };
+    let response = client
+        .get(format!("https://cdn.akamai.steamstatic.com/steam/apps/{id}/header.jpg"))
+        .send().await.map_err(|e| e.to_string())?;
+    if !response.status().is_success() {
+        return Ok(None);
+    }
+    let bytes = response.bytes().await.map_err(|e| e.to_string())?;
+    if bytes.len() > 2 * 1024 * 1024 {
+        return Ok(None);
+    }
+    Ok(Some(format!("data:image/jpeg;base64,{}", STANDARD.encode(bytes))))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

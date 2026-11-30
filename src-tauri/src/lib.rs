@@ -327,6 +327,7 @@ pub fn run() {
             psn::psn_titles,
             psn::psn_title_trophies,
             psn::psn_download_image,
+            psn::steam_cover,
             psn::psn_now_playing,
             pc_games::pc_now_playing,
             pc_games::pc_installed_games,

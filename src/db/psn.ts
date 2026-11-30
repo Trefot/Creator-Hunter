@@ -50,3 +50,6 @@ export interface NowPlaying {
 
 /** Qué se está jugando ahora (presencia de PSN; requiere estado en línea visible). */
 export const psnNowPlaying = () => invoke<NowPlaying>("psn_now_playing");
+
+/** Portada automática de un juego de PC desde la tienda pública de Steam (null si no hay coincidencia exacta). */
+export const steamCover = (title: string) => invoke<string | null>("steam_cover", { title });
